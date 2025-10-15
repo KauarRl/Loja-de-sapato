@@ -1,0 +1,20 @@
+# Dependências
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build
+dist/
+build/
+android/
+ios/
+
+# Cache
+.cache/
+.expo/
+.next/
+
+# Outros
+coverage/
+*.log
+.DS_Store

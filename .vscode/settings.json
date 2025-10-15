@@ -1,0 +1,86 @@
+{
+  // ========== FORMATAÇÃO AUTOMÁTICA ==========
+
+  // Formatar ao salvar
+  "editor.formatOnSave": true,
+
+  // Ações automáticas ao salvar
+  "editor.codeActionsOnSave": {
+    // 1. Organizar imports (remove não usados)
+    "source.organizeImports": "explicit",
+    // 2. Corrigir problemas do ESLint
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // ========== ESLINT ==========
+
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+  "eslint.format.enable": false, // Prettier vai formatar
+
+  // ========== PRETTIER ==========
+
+  // Usar Prettier como formatador padrão
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  // ========== LIMPEZA AUTOMÁTICA ==========
+
+  // Remover espaços em branco no final das linhas
+  "files.trimTrailingWhitespace": true,
+
+  // Adicionar linha vazia no final do arquivo
+  "files.insertFinalNewline": true,
+
+  // Remover linhas vazias extras no final
+  "files.trimFinalNewlines": true,
+
+  // ========== TYPESCRIPT ==========
+
+  // Atualizar imports quando mover arquivos
+  "typescript.updateImportsOnFileMove.enabled": "always",
+
+  // Sugestões de imports automáticas
+  "typescript.suggest.autoImports": true,
+
+  // ========== INTELLISENSE / AUTOCOMPLETE ==========
+
+  // Garante sugestões rápidas funcionando em código e strings
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": false,
+    "strings": true
+  },
+
+  // Mantém a lista de sugestões aberta mesmo com snippets
+  "editor.suggest.snippetsPreventQuickSuggestions": false,
+
+  // Completa chamadas de função automaticamente
+  "typescript.suggest.completeFunctionCalls": true,
+  "javascript.suggest.completeFunctionCalls": true,
+
+  // Permite que o servidor TypeScript baixe tipos automaticamente
+  "typescript.disableAutomaticTypeAcquisition": false,
+
+  // Mostra diagnósticos de projeto para garantir que o tsserver fique ativo
+  "typescript.tsserver.experimental.enableProjectDiagnostics": true
+}

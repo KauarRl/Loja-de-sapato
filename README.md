@@ -1,4 +1,67 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Loja de Sapatos - React Native App
+
+Este é um projeto React Native criado com React Native CLI, configurado com **Tamagui**, **ESLint** e **React Navigation**.
+
+## Tecnologias Utilizadas
+
+- **React Native 0.82.0** - Framework para desenvolvimento mobile
+- **React Navigation 7.x** - Sistema de navegação
+- **Tamagui 1.135.x** - Biblioteca de componentes UI com suporte a temas
+- **TypeScript 5.8.x** - Tipagem estática
+- **ESLint 9.x** - Linter com correção automática ativa
+- **React Native Reanimated** - Animações de alta performance
+- **React Native Gesture Handler** - Gestos nativos
+
+## Estrutura do Projeto
+
+```
+LojaSapatos/
+├── src/
+│   ├── navigation/
+│   │   ├── AppNavigator.tsx
+│   │   └── types.ts
+│   └── screens/
+│       ├── HomeScreen.tsx
+│       └── DetailsScreen.tsx
+├── android/
+├── ios/
+├── App.tsx
+├── tamagui.config.ts
+├── eslint.config.js
+└── babel.config.js
+```
+
+## Configurações do ESLint
+
+O ESLint está configurado com:
+- ✅ Todas as opções de correção automática ativas
+- ✅ Suporte para TypeScript
+- ✅ Regras do React e React Hooks
+- ✅ Regras específicas do React Native
+- ✅ Formatação automática de código
+
+Para executar a correção automática:
+```bash
+npm run lint:fix
+```
+
+## Configuração do Tamagui
+
+O Tamagui está configurado com:
+- Tema claro e escuro automático
+- Configuração v3 padrão
+- Suporte a SVG
+- Integração com React Native Reanimated
+
+## React Navigation
+
+O projeto inclui:
+- Stack Navigator configurado
+- Duas telas de exemplo (Home e Details)
+- Tipagem TypeScript completa
+- Integração com React Native Screens e Safe Area Context
+
+---
 
 # Getting Started
 
