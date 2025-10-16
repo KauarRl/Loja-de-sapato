@@ -8,10 +8,13 @@ import { ShoeCard } from '../components/ShoeCard';
 import { fonts } from '../hooks/useFonts';
 import type { RootStackParamList } from '../navigation/types';
 import type { Shoe } from '../types/shoe';
+import { useLikes } from './FavoritesScreen/FavoritesContext';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
 export const HomeScreen: React.FC<Props> = ({ navigation }) => {
+  const { likeItem, removeLike } = useLikes();
+
   const [selectedBrand, setSelectedBrand] = useState<
     'nike' | 'adidas' | 'mizuno' | 'new-balance' | null
   >(null);
@@ -43,8 +46,8 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
 
   const shoesAdidas: Shoe[] = [
     {
-      id: 'air-jordan-1',
-      name: 'Air Jordan 1',
+      id: 'air-jordan-1-white',
+      name: 'Air Jordan 1 white',
       price: 'R$ 1200,00',
       description: 'Air Jodan 1, modelo esclusivo.. ',
       image: require('../assets/imgs/sapatosSemFund/2.png'),
@@ -80,11 +83,10 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
         </XStack>
       </XStack>
       {/* ---------------- */}
-
       {/* ---- Images highlights ---- */}
       <YStack jc="center" ai="center" mt={40} w="100%" h="24%">
         <YStack jc="center" ai="center" w="100%" h="100%" bg="#fff">
-          <Text> Destaques aqui </Text>
+          <Text>Destaques aqui</Text>
         </YStack>
       </YStack>
       {/* ---------------- */}

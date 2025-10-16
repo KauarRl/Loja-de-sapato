@@ -1,11 +1,8 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import React from 'react';
-import { CartIcon } from '../components/icons/CartIcon';
-import { HeartIcon } from '../components/icons/HeartIcon';
-import { HomeIcon } from '../components/icons/HomeIcon';
-import { UserIcon } from '../components/icons/UserIcon';
-import { CartScreen } from '../screens/CartScreen';
-import { FavoritesScreen } from '../screens/Favorites';
+import { CartIcon, HeartIcon, HomeIcon, UserIcon } from '../components/icons';
+import { CartScreen } from '../screens/CartScreen/CartScreen';
+import { FavoritesScreen } from '../screens/FavoritesScreen/Favorites';
 import { HomeScreen } from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import type { TabParamList } from './types';
@@ -46,10 +43,10 @@ export const TabNavigator: React.FC = () => {
         }}
       />
       <Tab.Screen
-        name="Like"
+        name="Favorites"
         component={FavoritesScreen}
         options={{
-          tabBarLabel: 'Favorito',
+          tabBarLabel: 'Favoritos',
           tabBarIcon: ({ color, size }) => <HeartIcon color={color} size={size} />,
         }}
       />

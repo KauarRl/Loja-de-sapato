@@ -7,8 +7,9 @@ export type RootStackParamList = {
 
 // Tipos para as abas (Bottom Tabs)
 export type TabParamList = {
-  HomeTab: undefined;
+  Home: undefined;
   Search: undefined;
   Cart: undefined;
+  Favorites: undefined;
   Profile: undefined;
 };

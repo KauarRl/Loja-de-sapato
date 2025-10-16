@@ -4,18 +4,24 @@ import React, { useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { XStack, YStack } from 'tamagui';
+import { RulerIcon } from '../components/icons';
 import { ArrowLeftIcon } from '../components/icons/ArrowLeftIcon';
 import { CartIcon } from '../components/icons/CartIcon';
 import { CreditCardIcon } from '../components/icons/CreditCardIcon';
 import { HeartIcon } from '../components/icons/HeartIcon';
 import { fonts } from '../hooks/useFonts';
 import type { RootStackParamList } from '../navigation/types';
+import { useCart } from './CartScreen/CartContext';
+import { useLikes } from './FavoritesScreen/FavoritesContext';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Details'>;
 
 export const DetailsScreen: React.FC<Props> = ({ route, navigation }) => {
   const { shoe } = route.params;
   const [InstallmentsVisible, setInstallmentsVisible] = useState(false);
+  const [SizeVisible, setSizeVisible] = useState(false);
+  const { addItem } = useCart();
+  const { likeItem } = useLikes();
 
   if (!shoe) {
     return null;
@@ -62,11 +68,36 @@ export const DetailsScreen: React.FC<Props> = ({ route, navigation }) => {
             borderLeftColor="green"
             pl={8}
             my={5}
+            pressStyle={{ scale: 0.98 }}
           >
             <Text style={{ fontSize: 17 }}>5.0 ⭐ | 30 avaliações</Text>
           </YStack>
 
           <Text style={{ fontFamily: fonts.alfaSlabOne, fontSize: 18 }}>{shoe.price}</Text>
+        </YStack>
+        {/*------------ */}
+
+        {/* tamanhos */}
+
+        <YStack bg="#fff" p={10}>
+          <TouchableOpacity onPress={() => setSizeVisible(!SizeVisible)}>
+            <XStack bg="#e6e3e3ff" br={10} gap={10} ai="center" p={14}>
+              <RulerIcon size={30} />
+              <Text style={{ fontFamily: fonts.robotoMedium, fontSize: 14 }}>
+                Selecione o Tamanho
+              </Text>
+            </XStack>
+          </TouchableOpacity>
+          {SizeVisible && (
+            <YStack mt={10} gap={5}>
+              <Text style={{ borderLeftWidth: 5, borderLeftColor: '#b4b4b4ff' }}> 37</Text>
+              <Text style={{ borderLeftWidth: 5, borderLeftColor: 'green' }}> 38</Text>
+              <Text style={{ borderLeftWidth: 5, borderLeftColor: 'green' }}> 39</Text>
+              <Text style={{ borderLeftWidth: 5, borderLeftColor: 'green' }}> 40</Text>
+              <Text style={{ borderLeftWidth: 5, borderLeftColor: 'green' }}> 41</Text>
+              <Text style={{ borderLeftWidth: 5, borderLeftColor: '#b4b4b4ff' }}>42</Text>
+            </YStack>
+          )}
         </YStack>
 
         {/* Parcelas */}
@@ -127,7 +158,7 @@ export const DetailsScreen: React.FC<Props> = ({ route, navigation }) => {
       >
         <YStack>
           <Text style={{ fontFamily: fonts.robotoMedium, fontSize: 12 }}>Valor Do Carrinho</Text>
-          <Text style={{ fontFamily: fonts.alfaSlabOne, fontSize: 18 }}>{shoe.price}</Text>
+          <Text style={{ fontFamily: fonts.alfaSlabOne, fontSize: 14 }}>{shoe.price}</Text>
         </YStack>
 
         <XStack
@@ -139,6 +170,7 @@ export const DetailsScreen: React.FC<Props> = ({ route, navigation }) => {
           br={10}
           bg="#424242ff"
           pressStyle={{ scale: 0.9 }}
+          onPress={() => addItem(shoe)}
         >
           <CartIcon color="white" size={20} />
           <Text style={{ color: 'white', fontWeight: '600' }}>Adicionar ao Carrinho</Text>
@@ -152,6 +184,7 @@ export const DetailsScreen: React.FC<Props> = ({ route, navigation }) => {
           br={10}
           bg="#e6e3e3ff"
           pressStyle={{ scale: 0.9 }}
+          onPress={() => likeItem(shoe)}
         >
           <HeartIcon size={24} />
         </YStack>

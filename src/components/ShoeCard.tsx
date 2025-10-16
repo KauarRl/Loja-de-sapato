@@ -1,8 +1,9 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, { useState } from 'react';
+import React from 'react';
 import { Image, Pressable, Text } from 'react-native';
 import { YStack } from 'tamagui';
 import { fonts } from '../hooks/useFonts';
+import { useLikes } from '../screens/FavoritesScreen/FavoritesContext';
 import type { Shoe } from '../types/shoe';
 import { HeartFilledIcon } from './icons/HeartFilledIcon';
 import { HeartIcon } from './icons/HeartIcon';
@@ -13,7 +14,16 @@ type Props = {
 };
 
 export const ShoeCard: React.FC<Props> = ({ shoe, onPress }) => {
-  const [liked, setLiked] = useState(false);
+  const { state, likeItem, removeLike } = useLikes();
+  const isFavorite = state.favorites.some((fav) => fav.id === shoe.id);
+
+  const handleToggleFavorite = () => {
+    if (isFavorite) {
+      removeLike(shoe.id);
+    } else {
+      likeItem(shoe);
+    }
+  };
 
   return (
     <YStack
@@ -30,7 +40,7 @@ export const ShoeCard: React.FC<Props> = ({ shoe, onPress }) => {
       onPress={() => onPress?.(shoe)}
     >
       <Pressable
-        onPress={() => setLiked((prev) => !prev)}
+        onPress={handleToggleFavorite}
         style={{
           position: 'absolute',
           top: 8,
@@ -42,7 +52,7 @@ export const ShoeCard: React.FC<Props> = ({ shoe, onPress }) => {
         }}
         hitSlop={10}
       >
-        {liked ? <HeartFilledIcon size={26} color="#e11919" /> : <HeartIcon color="#9a9a9a" />}
+        {isFavorite ? <HeartFilledIcon size={26} color="#e11919" /> : <HeartIcon color="#9a9a9a" />}
       </Pressable>
 
       <Image resizeMode="contain" source={shoe.image} style={{ width: 140, height: 120 }} />
