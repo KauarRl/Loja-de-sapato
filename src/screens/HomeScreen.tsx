@@ -1,5 +1,5 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { XStack, YStack } from 'tamagui';
@@ -25,11 +25,150 @@ const BRANDS = [
   },
 ] as const;
 
+type BrandKey = (typeof BRANDS)[number]['id'];
+
+const SHOES_BY_BRAND: Record<BrandKey, Shoe[]> = {
+  nike: [
+    {
+      id: 'nike-jordan-4',
+      name: 'Nike Air Jordan 4',
+      price: 1199.9,
+      description: 'Edição icônica do Air Max 90 com amortecimento Air visível.',
+      image: require('../assets/imgs/sapatosSemFund/1.png'),
+    },
+    {
+      id: 'nike-jordan-1',
+      name: 'Nike Air Jordan 1',
+      price: 1099.9,
+      description: 'Colorway OG com sola em Air visível em toda a extensão.',
+      image: require('../assets/imgs/sapatosSemFund/2.png'),
+    },
+    {
+      id: 'nike-jordan-1- white',
+      name: 'Air Jordan 1 white',
+      price: 1499.9,
+      description: 'A lenda das quadras em couro premium e cores clássicas.',
+      image: require('../assets/imgs/sapatosSemFund/3.png'),
+    },
+    {
+      id: 'nike-air-force-one',
+      name: 'Nike Air Force One',
+      price: 1299.9,
+      description: 'Design TN com estabilidade Tuned Air e linhas orgânicas.',
+      image: require('../assets/imgs/sapatosSemFund/4.png'),
+    },
+    {
+      id: 'nike-vapormax',
+      name: 'Nike Air VaporMax',
+      price: 1599.9,
+      description: 'Amortecimento em cápsulas independentes para máxima resposta.',
+      image: require('../assets/imgs/sapatosSemFund/5.png'),
+    },
+  ],
+  adidas: [
+    {
+      id: 'adidas-ultraboost',
+      name: 'Adidas Ultraboost 22',
+      price: 999.9,
+      description: 'Conforto Boost e cabedal Primeknit para treinos e lifestyle.',
+      image: require('../assets/imgs/sapatosSemFund/adidas1-removebg-preview.png'),
+    },
+    {
+      id: 'adidas-forum-low',
+      name: 'Adidas Forum Low',
+      price: 799.9,
+      description: 'Retro dos anos 80 com tira de velcro e estilo urbano.',
+      image: require('../assets/imgs/sapatosSemFund/adidas2-removebg-preview.png'),
+    },
+    {
+      id: 'adidas-superstar',
+      name: 'Adidas Superstar Bold',
+      price: 699.9,
+      description: 'Toe cap em borracha e plataforma discreta para o dia a dia.',
+      image: require('../assets/imgs/sapatosSemFund/adidas3-removebg-preview.png'),
+    },
+    {
+      id: 'adidas-samba',
+      name: 'Adidas Samba OG',
+      price: 649.9,
+      description: 'Clássico do streetwear com couro premium e sola em borracha.',
+      image: require('../assets/imgs/sapatosSemFund/adidas4-removebg-preview.png'),
+    },
+  ],
+  mizuno: [
+    {
+      id: 'mizuno-wave-rider',
+      name: 'Mizuno Wave Rider 27',
+      price: 899.9,
+      description: 'Tecnologia Wave para amortecimento responsivo em cada passada.',
+      image: require('../assets/imgs/sapatosSemFund/mizuno1-removebg-preview.png'),
+    },
+    {
+      id: 'mizuno-wave-sky',
+      name: 'Mizuno Wave Sky Neo',
+      price: 1099.9,
+      description: 'Cabedal knit e espuma Enerzy para corridas longas.',
+      image: require('../assets/imgs/sapatosSemFund/mizuno2-removebg-preview.png'),
+    },
+    {
+      id: 'mizuno-wave-mujin',
+      name: 'Mizuno Wave Mujin 8',
+      price: 999.9,
+      description: 'Trail robusto com sola Michelin e máxima tração.',
+      image: require('../assets/imgs/sapatosSemFund/mizuno3-removebg-preview.png'),
+    },
+    {
+      id: 'mizuno-wave-prophecy',
+      name: 'Mizuno Wave Prophecy X',
+      price: 1399.9,
+      description: 'Estrutura Infinity Wave contínua para amortecimento extremo.',
+      image: require('../assets/imgs/sapatosSemFund/mizuno5-removebg-preview.png'),
+    },
+  ],
+  'new-balance': [
+    {
+      id: 'nb-550',
+      name: 'New Balance 550',
+      price: 899.9,
+      description: 'Silhueta retrô de basquete com materiais premium.',
+      image: require('../assets/imgs/sapatosSemFund/NB1-removebg-preview.png'),
+    },
+    {
+      id: 'nb-574',
+      name: 'New Balance 574 Core',
+      price: 749.9,
+      description: 'Equilíbrio entre amortecimento ENCAP e estilo clássico.',
+      image: require('../assets/imgs/sapatosSemFund/NB2-removebg-preview.png'),
+    },
+    {
+      id: 'nb-327',
+      name: 'New Balance 327',
+      price: 799.9,
+      description: 'Design inspirado nos anos 70 com sola denteada.',
+      image: require('../assets/imgs/sapatosSemFund/NB3-removebg-preview.png'),
+    },
+    {
+      id: 'nb-9060',
+      name: 'New Balance 9060',
+      price: 1099.9,
+      description: 'Visual futurista com entressola exagerada e conforto Abzorb.',
+      image: require('../assets/imgs/sapatosSemFund/NB4-removebg-preview.png'),
+    },
+    {
+      id: 'nb-1080',
+      name: 'New Balance Fresh Foam 1080v12',
+      price: 1199.9,
+      description: 'Running premium com entressola Fresh Foam macia e responsiva.',
+      image: require('../assets/imgs/sapatosSemFund/NB5-removebg-preview.png'),
+    },
+  ],
+};
+
 export const HomeScreen: React.FC<Props> = ({ navigation }) => {
-  const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
+  const [selectedBrand, setSelectedBrand] = useState<BrandKey | null>('nike');
   const [menuVisible, setMenuVisible] = useState(false);
 
-  const toggleBrand = (brand: string) => {
+  const toggleBrand = (brand: BrandKey) => {
     setSelectedBrand((current) => (current === brand ? null : brand));
   };
 
@@ -37,41 +176,8 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate('Details', { shoe });
   };
 
-  const shoesNikes: Shoe[] = [
-    {
-      id: 'air-jordan-4',
-      name: 'Air Jordan 4',
-      price: '1200',
-      description: 'Air Jordan 4, modelo exclusivo...',
-      image: require('../assets/imgs/sapatosSemFund/1.png'),
-    },
-    {
-      id: 'air-jordan-1',
-      name: 'Air Jordan 1',
-      price: '1500',
-      description: 'Air Jordan 1, modelo exclusivo utilizado pelo jogador de basquete Jordan',
-      image: require('../assets/imgs/sapatosSemFund/3.png'),
-    },
-  ];
-
-  const shoesAdidas: Shoe[] = [
-    {
-      id: 'air-jordan-1-white',
-      name: 'Air Jordan 1 White',
-      price: '1200',
-      description: 'Air Jordan 1, modelo exclusivo...',
-      image: require('../assets/imgs/sapatosSemFund/2.png'),
-    },
-    {
-      id: 'air-max-1',
-      name: 'Air Max 1',
-      price: '1500',
-      description: 'Air Max 1, modelo exclusivo utilizado pelo jogador de basquete Jordan',
-      image: require('../assets/imgs/sapatosSemFund/4.png'),
-    },
-  ];
-
-  const displayedShoes = selectedBrand === 'nike' ? shoesNikes : shoesAdidas;
+  const allShoes = useMemo(() => BRANDS.flatMap((brand) => SHOES_BY_BRAND[brand.id]), []);
+  const displayedShoes = selectedBrand ? SHOES_BY_BRAND[selectedBrand] : allShoes;
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -155,17 +261,11 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
               </Pressable>
             </XStack>
 
-            {!selectedBrand ? (
-              <YStack ai="center" jc="center" py="$8">
-                <Text style={styles.emptyText}>Selecione uma marca para ver os produtos</Text>
-              </YStack>
-            ) : (
-              <XStack jc="space-around" ai="center" flexWrap="wrap" gap="$3">
-                {displayedShoes.map((shoe) => (
-                  <ShoeCard key={shoe.id} shoe={shoe} onPress={handleOpenDetails} />
-                ))}
-              </XStack>
-            )}
+            <XStack jc="space-around" ai="center" flexWrap="wrap" gap="$3">
+              {displayedShoes.map((shoe) => (
+                <ShoeCard key={shoe.id} shoe={shoe} onPress={handleOpenDetails} />
+              ))}
+            </XStack>
           </YStack>
         </ScrollView>
       </YStack>

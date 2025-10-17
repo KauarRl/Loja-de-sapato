@@ -7,6 +7,7 @@ import { ArrowLeftIcon, CartIcon, CreditCardIcon, HeartFilledIcon, HeartIcon, Ru
 import { fonts } from '../hooks/useFonts';
 import type { RootStackParamList } from '../navigation/types';
 import { formatCurrency, parseCurrencyToNumber } from '../utils/currency';
+import { useToast } from '../context/ToastContext';
 import { useCart } from './CartScreen/CartContext';
 import { useLikes } from './FavoritesScreen/FavoritesContext';
 
@@ -23,6 +24,7 @@ export const DetailsScreen: React.FC<Props> = ({ route, navigation }) => {
 
   const { state: cartState, addItem } = useCart();
   const { state: likesState, likeItem, removeLike } = useLikes();
+  const { showToast } = useToast();
 
   const isFavorite = likesState.favorites.some((fav) => fav.id === shoe.id);
   const hasCartItems = cartState.items.length > 0;
@@ -55,7 +57,9 @@ export const DetailsScreen: React.FC<Props> = ({ route, navigation }) => {
 
   const handleAddToCart = () => {
     addItem(shoe);
-    // Show feedback or navigate to cart
+    showToast({
+      message: `${shoe.name} foi adicionado ao carrinho`,
+    });
   };
 
   if (!shoe) {

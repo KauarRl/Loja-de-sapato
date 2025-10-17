@@ -1,14 +1,10 @@
 import type { NavigationProp } from '@react-navigation/native';
 import React from 'react';
 import { Animated, Modal, Pressable, StyleSheet, Text } from 'react-native';
-import { XStack, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 import { fonts } from '../hooks/useFonts';
 import { BellIcon } from './icons/BellIcon';
-import { CartIcon } from './icons/CartIcon';
 import { CreditCardIcon } from './icons/CreditCardIcon';
-import { HeartIcon } from './icons/HeartIcon';
-import { HomeIcon } from './icons/HomeIcon';
-import { UserIcon } from './icons/UserIcon';
 import { WalletIcon } from './icons/WalletIcon';
 
 type MenuModalProps = {
@@ -38,34 +34,6 @@ export const MenuModal: React.FC<MenuModalProps> = ({ visible, onClose, navigati
   }, [visible, slideAnim]);
 
   const menuItems = [
-    {
-      id: 'home',
-      title: 'Início',
-      icon: HomeIcon,
-      color: '#000',
-      screen: 'Home',
-    },
-    {
-      id: 'favorites',
-      title: 'Favoritos',
-      icon: HeartIcon,
-      color: '#e11919',
-      screen: 'Favorites',
-    },
-    {
-      id: 'cart',
-      title: 'Carrinho',
-      icon: CartIcon,
-      color: '#000',
-      screen: 'Cart',
-    },
-    {
-      id: 'profile',
-      title: 'Perfil',
-      icon: UserIcon,
-      color: '#000',
-      screen: 'Profile',
-    },
     {
       id: 'divider',
       title: '',
@@ -137,9 +105,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({ visible, onClose, navigati
             <YStack flex={1} pt={24}>
               {menuItems.map((item) => {
                 if (item.id === 'divider') {
-                  return (
-                    <YStack key={item.id} h={1} bg="#e0e0e0" my={20} mx={24} />
-                  );
+                  return <YStack key={item.id} h={1} bg="#e0e0e0" my={20} mx={24} />;
                 }
 
                 const Icon = item.icon;
@@ -149,10 +115,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({ visible, onClose, navigati
                   <Pressable
                     key={item.id}
                     onPress={() => handleItemPress(item)}
-                    style={({ pressed }) => [
-                      styles.menuItem,
-                      pressed && styles.menuItemPressed,
-                    ]}
+                    style={({ pressed }) => [styles.menuItem, pressed && styles.menuItemPressed]}
                   >
                     <Icon size={26} color={item.color} />
                     <Text style={styles.menuItemTitle}>{item.title}</Text>
