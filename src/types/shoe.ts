@@ -4,7 +4,7 @@ export type Shoe = {
   id: string;
   name: string;
   brand?: string;
-  price: string;
+  price: string | number;
   description: string;
   image: ImageSourcePropType;
 };

@@ -1,160 +1,147 @@
-# Loja de Sapatos - React Native App
+# Loja de Sapatos 👟
 
-Este é um projeto React Native criado com React Native CLI, configurado com **Tamagui**, **ESLint** e **React Navigation**.
-
-## Tecnologias Utilizadas
-
-- **React Native 0.82.0** - Framework para desenvolvimento mobile
-- **React Navigation 7.x** - Sistema de navegação
-- **Tamagui 1.135.x** - Biblioteca de componentes UI com suporte a temas
-- **TypeScript 5.8.x** - Tipagem estática
-- **ESLint 9.x** - Linter com correção automática ativa
-- **React Native Reanimated** - Animações de alta performance
-- **React Native Gesture Handler** - Gestos nativos
-
-## Estrutura do Projeto
-
-```
-LojaSapatos/
-├── src/
-│   ├── navigation/
-│   │   ├── AppNavigator.tsx
-│   │   └── types.ts
-│   └── screens/
-│       ├── HomeScreen.tsx
-│       └── DetailsScreen.tsx
-├── android/
-├── ios/
-├── App.tsx
-├── tamagui.config.ts
-├── eslint.config.js
-└── babel.config.js
-```
-
-## Configurações do ESLint
-
-O ESLint está configurado com:
-- ✅ Todas as opções de correção automática ativas
-- ✅ Suporte para TypeScript
-- ✅ Regras do React e React Hooks
-- ✅ Regras específicas do React Native
-- ✅ Formatação automática de código
-
-Para executar a correção automática:
-```bash
-npm run lint:fix
-```
-
-## Configuração do Tamagui
-
-O Tamagui está configurado com:
-- Tema claro e escuro automático
-- Configuração v3 padrão
-- Suporte a SVG
-- Integração com React Native Reanimated
-
-## React Navigation
-
-O projeto inclui:
-- Stack Navigator configurado
-- Duas telas de exemplo (Home e Details)
-- Tipagem TypeScript completa
-- Integração com React Native Screens e Safe Area Context
+Aplicativo mobile desenvolvido com **React Native CLI** para listar, filtrar, favoritar e adicionar tênis ao carrinho. O projeto serve como vitrine de estudos com foco em estado global, tipagem com TypeScript e interface construída com **Tamagui**.
 
 ---
 
-# Getting Started
+## ✨ Principais funcionalidades
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+- Feed com destaques por marca e navegação entre categorias.
+- Tela de detalhes com seleção de tamanhos, condições de pagamento e ações de “Adicionar ao carrinho” e “Favoritar”.
+- Carrinho global via Context + useReducer: calcula subtotal, total e exibe quantidade de itens.
+- Lista de favoritos persistida em contexto, com prevenção de duplicados.
+- Utilitário próprio para formatação de moeda (`formatCurrency` / `parseCurrencyToNumber`).
+- Navegação combinando **stack** e **bottom tabs** com tipagem forte.
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🛠️ Stack técnico
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+| Tecnologia | Uso |
+|------------|-----|
+| React Native 0.82 | Core do app |
+| TypeScript 5.x | Tipagem estática |
+| React Navigation 7.x | Navegação stack + tabs |
+| Tamagui 1.135 | Layout e componentes com animações |
+| React Context + useReducer | Estado global (carrinho e favoritos) |
+| React Native Reanimated / Gesture Handler | Suporte a gestos/efeitos |
+| ESLint + Prettier | Padronização e lint |
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
+## 🧱 Estrutura de pastas (resumida)
+
+```
+src/
+├─ components/
+│  └─ ShoeCard.tsx           # Card de produto com ações de navegação/like
+├─ navigation/
+│  ├─ AppNavigator.tsx       # Stack (Home + Details)
+│  ├─ TabNavigator.tsx       # Abas: Home, Busca, Carrinho, Favoritos, Perfil
+│  └─ types.ts               # Declaração RootStackParamList e TabParamList
+├─ screens/
+│  ├─ CartScreen/            # Contexto + reducer + tela do carrinho
+│  ├─ FavoritesScreen/       # Contexto + reducer + tela de favoritos
+│  ├─ DetailsScreen.tsx      # Tela de detalhes do produto
+│  └─ HomeScreen.tsx         # Home com filtros e destaques
+├─ types/
+│  └─ shoe.ts                # Modelo base de produto
+└─ utils/
+   └─ currency.ts            # Helpers de formatação numérica
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🚀 Como rodar localmente
 
-### Android
+> Pré-requisitos: Node 20+, Java 17, Xcode (macOS) ou Android Studio, ambiente do [React Native CLI](https://reactnative.dev/docs/set-up-your-environment) configurado.
 
-```sh
-# Using npm
-npm run android
+1. **Instale as dependências**
+   ```bash
+   npm install
+   # ou
+   yarn
+   ```
 
-# OR using Yarn
-yarn android
-```
+2. **Inicie o Metro bundler**
+   ```bash
+   npm start
+   ```
 
-### iOS
+3. **Rodando no Android**
+   ```bash
+   npm run android
+   ```
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+4. **Rodando no iOS (macOS)**
+   ```bash
+   cd ios
+   bundle install        # primeira vez
+   bundle exec pod install
+   cd ..
+   npm run ios
+   ```
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+O app será carregado no emulador ou device conectado com Fast Refresh habilitado.
 
-```sh
-bundle install
-```
+---
 
-Then, and every time you update your native dependencies, run:
+## 📱 Build instalável (APK de release)
 
-```sh
-bundle exec pod install
-```
+1. Gere (ou reutilize) uma keystore:
+   ```bash
+   keytool -genkeypair -v -keystore android/app/release.keystore -alias lojasapatos \
+     -keyalg RSA -keysize 2048 -validity 10000
+   ```
+   Atualize `android/gradle.properties` com:
+   ```
+   MYAPP_UPLOAD_STORE_FILE=release.keystore
+   MYAPP_UPLOAD_KEY_ALIAS=lojasapatos
+   MYAPP_UPLOAD_STORE_PASSWORD=suasenha
+   MYAPP_UPLOAD_KEY_PASSWORD=suasenha
+   ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+2. No arquivo `android/app/build.gradle`, confirme que o bloco `release` usa essas variáveis.
 
-```sh
-# Using npm
-npm run ios
+3. Execute o build:
+   ```bash
+   cd android
+   ./gradlew assembleRelease
+   ```
 
-# OR using Yarn
-yarn ios
-```
+4. O APK assinado estará em `android/app/build/outputs/apk/release/app-release.apk`. Compartilhe esse arquivo no portfólio para instalação direta em dispositivos Android.
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+> Para gerar `.aab` (Play Store) use `./gradlew bundleRelease`. No iOS, o caminho é via Xcode / `xcodebuild archive` gerando um `.ipa`.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+---
 
-## Step 3: Modify your app
+## 📖 Scripts úteis
 
-Now that you have successfully run the app, let's make changes!
+| Comando            | Descrição                                      |
+|--------------------|------------------------------------------------|
+| `npm start`        | Inicia Metro bundler                           |
+| `npm run android`  | Build + install no emulador/dispositivo Android|
+| `npm run ios`      | Build + install no simulador iOS (macOS)       |
+| `npm run lint`     | Executa ESLint                                 |
+| `npm run lint:fix` | Lint + correção automática                     |
+| `npm run format`   | Formata arquivos `src/**/*` com Prettier       |
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+---
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## 💡 Próximos passos sugeridos
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- Persistir estados (AsyncStorage/SecureStore) para manter carrinho/favoritos entre sessões.
+- Integrar com uma API real para buscar catálogo e estoque.
+- Adicionar autenticação (login/cadastro) e histórico de pedidos.
+- Criar testes automatizados (Jest + Testing Library).
+- Publicar screenshots/GIFs e o APK no README ou em páginas do portfólio.
 
-## Congratulations! :tada:
+---
 
-You've successfully run and modified your React Native App. :partying_face:
+## 📄 Licença
 
-### Now what?
+Projeto de estudo. Utilize como referência nos seus próprios projetos, atribuindo créditos quando pertinente.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+---
 
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Qualquer dúvida ou sugestão, fique à vontade para abrir uma issue ou conversar comigo! 😊
